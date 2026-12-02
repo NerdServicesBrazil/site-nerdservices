@@ -193,6 +193,17 @@ function Visual({ tipo }) {
         </div>
       </>
     ),
+    cobranca: (
+      <>
+        <Topo k="RÉGUA DE COBRANÇA · HOJE" v="● ativa" />
+        <div className="vx-bub">Bom dia, <b>Marina</b>! O boleto do veículo <b>ABC1D23</b> vence amanhã: <b>R$ ***,**</b>.</div>
+        <div className="vx-btn">Copiar código Pix</div>
+        {[['3 dias antes', '412 enviados'], ['No vencimento', '388 enviados'], ['Vencidos de 5 a 30 dias', '→ fila Cobrança']].map(([k, v]) => (
+          <div key={k} className="vx-row"><span className="text-tx3">{k}</span><span>{v}</span></div>
+        ))}
+        <p className="vx-note">Exemplo ilustrativo.</p>
+      </>
+    ),
     sac: <TelaSac />,
     guia: <CupomGuia />,
     app: (
@@ -377,7 +388,8 @@ export function Saude() {
             <h2 id="titulo-saude" className="h-sec mt-4 mb-4">A guia sai na conversa. <span className="hl">O laboratório confere no celular.</span></h2>
             <p className="lead mb-8">
               Fim da guia de papel que some, é copiada ou usada duas vezes. A atendente emite, o parceiro valida pelo celular
-              e a clínica acompanha tudo num painel — com acerto de parceiros e médicos no mesmo lugar.
+              e a clínica acompanha tudo num painel — e, no mesmo sistema, prontuário, urgência com classificação de risco,
+              laudos, agenda, associados com carteirinha e totem de senhas.
             </p>
             <ol className="grid gap-3 sm:grid-cols-3">
               {SAUDE_PASSOS.map((p) => (
@@ -398,6 +410,7 @@ export function Saude() {
               <summary>
                 <Check />
                 <span className="flex-1">{it.t}</span>
+                {it.novo && <span className="badge-new">NOVO</span>}
                 <Icon name="plus" className="w-4 h-4 text-tx3 shrink-0 transition-transform group-open:rotate-45" />
               </summary>
               <p>{it.d}</p>

@@ -61,6 +61,9 @@ const ICONS = {
   'info': ' <circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" />',
   'star': ' <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />',
   'code': ' <polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" />',
+  // FATIA 20261202_NOVIDADES
+  'video': ' <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /><rect x="2" y="6" width="14" height="12" rx="2" />',
+  'user-check': ' <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><polyline points="16 11 18 13 22 9" />',
 };
 
 export default function Icon({ name, className = 'w-6 h-6', strokeWidth = 2 }) {

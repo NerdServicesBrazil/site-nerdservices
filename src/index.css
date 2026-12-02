@@ -358,3 +358,12 @@ html:not(.js) .rx-tabs { grid-row: auto; }
 @media (prefers-reduced-motion: reduce) {
   .cine-racks, .cine-core-wrap, .holo { transform: none !important; }
 }
+/* FATIA 20261202_NOVIDADES — no celular, o 3D dos anéis cruzava o núcleo e a placa de vídeo “cortava” o símbolo
+   (sumiam o arco de cima e o ponto laranja). Abaixo de 1024 px os anéis ficam desenhados em 2D (mesma elipse),
+   sem planos 3D se cruzando, e o núcleo fica na frente dos anéis. O PC segue com o 3D completo. */
+@media (max-width: 1023px) {
+  .cine-stage { perspective: none; }
+  .cine-core-wrap, .orbit { transform-style: flat; }
+  .cine-core-wrap { transform: none; }
+  .cine-core { z-index: 1; } /* núcleo sempre na frente dos 3 anéis: nada cruza o símbolo */
+}

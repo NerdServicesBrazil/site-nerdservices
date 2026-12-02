@@ -1,6 +1,7 @@
 /*
  * FATIA 20261119_RECURSOS — conteúdo do explorador de recursos, do Novo SAC e da Saúde.
- * Fonte única: recursos-omninerd.md (catálogo de 19/11/2026), em linguagem de cliente.
+ * Fonte única: recursos-omninerd.md (catálogo de 19/11/2026; FATIA 20261202_NOVIDADES: catálogo de 02/12/2026), em linguagem de cliente.
+ *  - fora do site (02/12): itens “falta aplicar”, “em publicação”, “não vender como pronto” (Reclame Aqui, app iPhone, assinatura de documentos).
  * Regras (Gustavo, 19/11/2026):
  *  - nada da seção "Planejado" do catálogo aparece como pronto;
  *  - a conexão do WhatsApp por QR Code NÃO aparece em lugar nenhum do site;
@@ -20,14 +21,17 @@ export const RECURSOS_ABAS = [
       { t: 'Distribuição automática nas filas', d: 'Rodízio ou “menos ocupado”, só para quem está online e com limite de conversas por pessoa. Liga por fila.', novo: true },
       { t: 'Transferir com motivo e resumo da IA', d: 'Quem recebe a conversa já chega sabendo o porquê e o que foi tratado, com o aviso “Novo atendimento para você”.', novo: true },
       { t: 'Agendar mensagem', d: 'A atendente escreve, escolhe dia e hora (até 30 dias) e a mensagem sai sozinha com o nome dela — só se a conversa ainda estiver com ela e a janela de 24 h aberta.', novo: true },
+      { t: '“Quer que a gente te ligue?”', d: 'Quem espera na fila do WhatsApp sem resposta recebe a oferta e, com um toque, a central telefônica liga para ele e entrega a chamada numa fila de voz.', novo: true },
+      { t: 'Localização e endereços da empresa', d: 'A localização que o cliente manda vira um cartão com o endereço e o mapa (Rotas, Waze, copiar). E a empresa cadastra Matriz, Filial, Estacionamento… para mandar ao cliente com um toque.', novo: true },
       { t: 'Tradução automática', d: 'O cliente escreve em inglês, espanhol, chinês…; o atendente lê e responde no próprio idioma, com prévia antes de enviar e glossário da empresa. Com o módulo OmniNerd AI.' },
       { t: 'Pesquisa de satisfação ao encerrar', d: 'Estrelas dentro do próprio WhatsApp, botões no Telegram e no Instagram. O robô também é avaliado. Nota 1 ou 2 avisa o supervisor na hora e o cliente recebe uma mensagem de desculpas.' },
       { t: 'Supervisor no controle do volume', d: 'Encerrar em lote, “Encerrar parados” (até 2.000 de uma vez, com motivo) e redistribuir todos os atendimentos de uma pessoa ou fila quando alguém falta.', novo: true },
       { t: 'Fila com privacidade por vendedor', d: 'Cada vendedor vê só os atendimentos dele (e os sem responsável, para pegar); supervisores veem tudo.', novo: true },
-      { t: 'Conversa completa, como no WhatsApp', d: 'Responder citando, emoji, mensagem de voz gravada no navegador, imagem com zoom e giro, notas privadas, respostas rápidas com /atalho e exportar a conversa em PDF.' },
+      { t: 'Conversa completa, como no WhatsApp', d: 'Responder citando, emoji, mensagem de voz gravada no navegador, imagem com zoom e giro, vídeo em qualquer formato, notas privadas, respostas rápidas com /atalho, busca em todas as conversas do contato e exportar a conversa em PDF.' },
+      { t: 'Vídeo com zoom para inspeção', d: 'Amplia até 8×, gira, avança quadro a quadro, muda a velocidade e salva o quadro exato como imagem — a placa, o chassi ou o dano no vídeo que o cliente mandou.', novo: true },
       { t: 'Conversas que vieram de anúncio', d: 'Selo na lista, “Veio do anúncio” na conversa e relatório por anúncio do Facebook e do Instagram, com Excel.' },
-      { t: 'Contatos sem duplicidade', d: 'Um cadastro por pessoa em todos os canais (com ou sem o nono dígito), unificar em 1 clique, “Documentos e mídias” de cada cliente, campos personalizados e importação por planilha.' },
-      { t: 'Contatos internos', d: 'Colegas, diretoria e fornecedores marcados como internos: a conversa com eles não conta como atendimento e dá para encaminhar uma mensagem do cliente em 2 cliques.' },
+      { t: 'Contatos sem duplicidade', d: 'Um cadastro por pessoa em todos os canais (com ou sem o nono dígito), unificar em 1 clique, ficha com abas Resumo, Dados e Histórico, “Documentos e mídias” de cada cliente, campos personalizados e importação por planilha.' },
+      { t: 'Contatos internos e encaminhar para a equipe', d: 'Colegas, diretoria e fornecedores marcados como internos: a conversa com eles não conta como atendimento. Texto, foto, documento ou localização do cliente vão para um colega pelo chat da equipe em 2 cliques.' },
     ],
   },
   {
@@ -38,12 +42,15 @@ export const RECURSOS_ABAS = [
       { t: 'Vários números oficiais na mesma empresa', d: 'Cobrança, Comercial, SAC… cada um com o seu número. Escolha por qual sair no “Iniciar conversa”, nas Transmissões, nos templates e nos avisos do CRM.', novo: true },
       { t: 'Transmissões (envio em massa)', d: 'Uma página só: mensagem, público (etiquetas ou planilha), prévia num celular com exemplos reais, custo estimado da Meta e o checklist “Tudo pronto?”. Ritmo rápido ou devagar, agendamento e envios recorrentes.', novo: true },
       { t: '“Quando o cliente responder”', d: 'A resposta de uma Transmissão pode seguir o fluxo normal, cair direto numa fila (com distribuição automática) ou começar num fluxo — e abrir uma solicitação no CRM.', novo: true },
-      { t: 'Templates que se preenchem sozinhos', d: 'Nome do cliente, protocolo, data, saudação do horário e campos da ficha entram sozinhos; botão de calendário para datas e “Preencher com IA” lendo a conversa.', novo: true },
+      { t: 'Templates que se preenchem sozinhos', d: 'Nome do cliente, protocolo, data, saudação do horário e campos da ficha entram sozinhos; botão de calendário para datas, “Preencher com IA” lendo a conversa e textos sugeridos prontos (boleto, lembrete de consulta) para mandar à aprovação da Meta com um clique.', novo: true },
+      { t: 'Lembrete agendado fora da janela', d: 'Agende um template aprovado para um cliente específico, mesmo com a janela de 24 h fechada — o lembrete sai sozinho no dia e hora escolhidos.', novo: true },
+      { t: 'Conexão sem token', d: 'A empresa adiciona a Nerd Services como parceira no Gerenciador de Negócios da Meta e o número conecta sem gerar nem colar token.', novo: true },
       { t: 'Controle do gasto com a Meta', d: 'Teto mensal, custo estimado antes de enviar e relatório de consumo: quantas mensagens a Meta cobrou e quantas foram grátis, por categoria, dia e número — para conferir a fatura.', novo: true },
       { t: 'Conexão Meta sem mistério', d: 'Qualidade do número, limite de envio, diagnóstico com conserto em 1 clique e alertas no sino (template reprovado, pagamento recusado, qualidade). Se a conta cair, os envios pausam e voltam sozinhos.' },
       { t: 'Ligações de voz pelo WhatsApp', d: 'O cliente liga pelo WhatsApp e cai na fila, na URA ou no ramal, com gravação e relatório. A empresa também liga, com a permissão do cliente registrada.' },
       { t: 'Só a voz do WhatsApp, se preferir', d: 'Já atende as mensagens em outro sistema? Traga só as ligações do mesmo número para a central do OmniNerd, sem conflito com o outro fornecedor.' },
       { t: 'Instagram: Direct e comentários', d: 'Pela API oficial: Direct e comentários dos posts na mesma Inbox, cada um com a sua URA, mídia nos dois sentidos e transcrição de áudio.' },
+      { t: 'Elogio respondido como gente', d: 'No comentário de elogio, a OmniNerd AI responde em público com uma frase diferente a cada vez, no tom da sua marca — nada de “Valeu pelo feedback” repetido em centenas de fotos.', novo: true },
       { t: 'Chat do site e Telegram', d: 'Widget de uma linha para o seu site (balão, sempre aberto ou embutido na página) e o bot do Telegram da sua empresa como canal, com a mesma URA e a mesma IA.' },
     ],
   },
@@ -57,6 +64,8 @@ export const RECURSOS_ABAS = [
       { t: 'Simulador e versões', d: 'Teste o fluxo como se fosse o cliente antes de publicar. Cada mudança salva guarda a versão anterior (as 30 últimas), com “abrir esta versão” para voltar.', novo: true },
       { t: 'Consulta externa ao seu sistema', d: 'A URA busca boletos, títulos e cadastros no banco da sua empresa e responde com linha digitável, PIX copia-e-cola e vencimento. Conector instalado pela nossa equipe, sem abrir porta no seu servidor.' },
       { t: 'O robô aproveita a 1ª mensagem', d: 'Quem já chega com o pedido completo (“quero marcar ultrassom amanhã”), em texto ou áudio, não precisa repetir.', novo: true },
+      { t: 'Ninguém fica esquecido no robô', d: 'Quem para de responder no meio do fluxo pode receber uma mensagem de cuidado e ir para uma pessoa da fila — nunca é encerrado sozinho. Ideal para sinistro e urgência.', novo: true },
+      { t: 'Horário e pesquisa por fila', d: 'Expediente de cada fila (com sábado e feriados do calendário único) e pesquisa de satisfação ligada fila por fila — configurado para todas de uma vez.', novo: true },
       { t: 'Detectar idioma', d: 'Separa o atendimento pelo idioma do cliente e lembra na próxima conversa. Junto com a tradução automática, atende estrangeiros mesmo sem equipe bilíngue.' },
       { t: 'Etapas do fluxo no relatório', d: 'Marque blocos como “Gerou boleto” ou “Falou com humano” e veja quantos clientes passaram por cada etapa — o número de quanto a URA resolve sozinha.' },
       { t: 'Blocos reaproveitáveis', d: 'Subfluxos, variáveis com “/”, validação de CPF/CNPJ, e-mail e data, resposta salva direto na ficha do contato e mídia da biblioteca nas respostas.' },
@@ -73,6 +82,7 @@ export const RECURSOS_ABAS = [
       { t: 'Base de conhecimento da sua empresa', d: 'Envie PDF, DOCX ou TXT e o robô responde só com esse conteúdo, citando a fonte. Com regras em português, sabe quando passar o cliente para a equipe — e o gestor marca se a transferência foi certa.', novo: true },
       { t: 'Copiloto do atendente', d: 'Sugerir, melhorar, resumir e “Perguntar à base” com as próprias palavras. Nada é enviado sem o clique do atendente.' },
       { t: 'Preencher template com IA', d: 'A IA lê a conversa e preenche as variáveis do template (nome, protocolo, o que foi combinado); a atendente confere e envia.', novo: true },
+      { t: 'A IA responde com o vídeo', d: 'Perguntou “como faço a vistoria?”: a IA responde pela base de conhecimento e já manda junto o vídeo-modelo ligado àquele assunto.', novo: true },
       { t: 'Tradução automática', d: 'Conversas traduzidas na Inbox, com prévia antes de enviar e glossário de produtos e marcas.' },
       { t: 'IA Supervisor', d: 'Relatório semanal da operação inteira — telefonia, mensagens e CRM —, com os números reais, comparação com a semana anterior e ações sugeridas.' },
       { t: 'LGPD e custo sob controle', d: 'CPF, cartão, e-mail e telefone mascarados antes de ir à IA; teto mensal e avisos de uso; se a IA cair, a URA nunca trava.' },
@@ -91,7 +101,7 @@ export const RECURSOS_ABAS = [
       { t: 'Painel ao vivo', d: 'Estado de cada ramal, com quem fala e o cronômetro; o supervisor pode escutar e desligar.' },
       { t: 'Pausas com motivo e limite', d: 'Em pausa, nem a fila de voz nem a Inbox entregam nada novo. Passou do limite, o supervisor é avisado. Relatório de pausas em Excel.' },
       { t: 'Gravação, troncos e segurança', d: 'Gravação com retenção (inclusive ligações internas), status real dos troncos, bloqueio por número e antifraude para internacional e tarifa premium.' },
-      { t: 'Interconexão entre empresas', d: 'Duas empresas do mesmo grupo ligam entre si como uma central só: ramal, fila, URA e transferência.' },
+      { t: 'Interconexão entre empresas do grupo', d: 'Duas empresas do mesmo grupo ligam entre si como uma central só (ramal, fila, URA e transferência) — e agora o robô também passa o cliente pelo WhatsApp para a outra empresa, com nome, telefone e resumo (ex.: proteção → assistência 24 h).', novo: true },
     ],
   },
   {
@@ -103,6 +113,8 @@ export const RECURSOS_ABAS = [
       { t: 'Abre de qualquer lugar', d: 'Pela URA, pela Inbox, à mão ou pelo Formulário do Site — público ou embutido no seu site, com anexos, aceite LGPD e proteção anti-robô.' },
       { t: 'Automações do CRM', d: 'Ao criar, quando um campo muda ou quando a etapa anda, o sistema avisa a pessoa certa por WhatsApp, e-mail ou Telegram (de graça). Pessoas de fora do sistema também recebem.' },
       { t: 'Etapas com regra', d: 'Campos obrigatórios para entrar numa etapa, solicitação que anda sozinha ao ser assumida e avanço de etapa sem sair do atendimento.' },
+      { t: 'Vistoria por vídeo', d: 'Fora do prazo, o robô manda o vídeo-modelo certo (carro ou moto), abre o cartão “Vistoria” no CRM e espera o vídeo do cliente; quando chega, o cartão anda sozinho e o cliente recebe o protocolo. A equipe assiste com zoom quadro a quadro e aprova.', novo: true },
+      { t: 'Mídias do cliente no cartão', d: 'Fotos, vídeos e documentos que o cliente mandou aparecem no cartão da solicitação — mesmo o que chegou depois, em outra conversa. PDF abre com Imprimir e Baixar, sem ir à Inbox.', novo: true },
       { t: 'Retorno ao cliente', d: '“Concluir e avisar” com PDF anexado, continuar a conversa sem gastar template dentro da janela de 24 h e impressão da solicitação em A4.' },
       { t: 'Fora do expediente em destaque', d: 'O que chega à noite, no fim de semana ou no feriado ganha selo e sobe para o topo até alguém pegar.' },
       { t: 'Relatórios do CRM', d: 'Criadas × concluídas, no prazo e atrasadas, por tipo, setor, responsável e origem; “Por campo” e “Avisos enviados”, tudo em Excel.' },
@@ -116,9 +128,24 @@ export const RECURSOS_ABAS = [
       { t: 'Central por papel', d: 'O gestor vê conversas, espera, SLA, ligações e o que precisa de atenção; o atendente vê o “meu dia”; o TI vê a saúde do sistema.' },
       { t: 'Supervisão feita para volume', d: 'Indicadores clicáveis (sem responsável, aguardando, SLA estourado, satisfação de hoje), pausas com motivo e tempo, atribuição por arrastar. Supervisor por equipe ou geral.' },
       { t: 'Painel de TV da operação', d: 'Fila de espera, atendentes, telefonia, satisfação do dia, clientes no robô e “Prestes a perder” — por link seguro, sem login, escolhendo as filas de cada TV.' },
+      { t: 'Presença da equipe (home office)', d: 'Quem está online agora e, por pessoa e por dia, entrada, saída, tempo com o sistema e o ramal conectados, pausas e o “Espelho do dia” com ligações e conversas. Controle de presença no sistema — não substitui o ponto eletrônico.', novo: true },
       { t: 'Relatórios por área', d: 'Telefonia (CDR, filas, agentes, pausas), atendimento (1ª resposta, duração, por atendente e fila), satisfação, etapas do fluxo, anúncios, CRM e Novo SAC — no fuso da sua empresa.' },
       { t: 'Excel e PDF', d: 'Todos os relatórios exportam em Excel (resumo em abas e lista detalhada) e imprimem em PDF com o cabeçalho da empresa.' },
       { t: 'IA Supervisor', d: 'Toda semana, a análise da operação escrita pela IA com os seus números e ações sugeridas.' },
+    ],
+  },
+  {
+    id: 'cobranca', icon: 'receipt', aba: 'Cobrança e integrações', visual: 'cobranca',
+    titulo: 'Boleto, Pix e régua de cobrança direto do seu sistema.',
+    resumo: 'Integrações prontas para associações de proteção veicular e uma loja de integrações dentro do OmniNerd — o associado resolve sozinho pelo WhatsApp, 24 horas.',
+    itens: [
+      { t: '2ª via pelo WhatsApp, direto do ERP', d: 'Integrações prontas com Hinova SGA e Aeasy (South): o associado pede o boleto, informa CPF ou placa e recebe a 2ª via com Pix copia e cola, linha digitável e PDF — com juros e multa já calculados quando o ERP calcula.', novo: true },
+      { t: 'Todos os veículos numa conversa', d: 'Boletos de todos os veículos do CPF, inclusive carro 0 km sem placa, com a opção “Todos”. Associação migrando de sistema? O robô busca nas duas bases ao mesmo tempo.', novo: true },
+      { t: 'Régua de cobrança configurável', d: 'Etapas antes, no dia e depois do vencimento, com horário próprio, template e variáveis escolhidos, vídeo ou PDF no cabeçalho e o botão “Copiar código Pix” da Meta. Público por situação do veículo e janela “vencidos de X a Y dias”, com revisão do lote antes de enviar.', novo: true },
+      { t: 'Devedores para a equipe de cobrança', d: 'Todo dia, quem tem boleto vencido há X dias vira atendimento na fila de cobrança, com o débito anotado na conversa e solicitação no CRM com dono pelo DDD.', novo: true },
+      { t: 'Comunicados por recorte', d: 'Avisos para os associados por situação do veículo, regional ou cooperativa, com prévia de quem recebe e por que cada um ficou de fora.', novo: true },
+      { t: 'Boletos gerados pelo sistema', d: 'O OmniNerd monta o boleto (código de barras e QR do Pix) a partir de um modelo ligado ao ERP ou à Consulta externa — o modelo só vale depois de validado com um pagamento real.', novo: true },
+      { t: 'Loja de integrações', d: 'Busca, categorias e “Quero esta integração” dentro do sistema. A Consulta externa liga a URA a qualquer banco de dados da sua empresa, com conector instalado pela nossa equipe.' },
     ],
   },
   {
@@ -134,13 +161,15 @@ export const RECURSOS_ABAS = [
   },
   {
     id: 'saude', icon: 'stethoscope', aba: 'Saúde', visual: 'guia', link: ['#saude', 'Ver a seção Saúde'],
-    titulo: 'Guias, parceiros e médicos para clínicas e planos.',
-    resumo: 'A atendente emite a guia, o laboratório confere no celular e a clínica vê tudo num painel.',
+    titulo: 'A clínica inteira no mesmo sistema do atendimento.',
+    resumo: 'Da guia validada no celular do laboratório ao prontuário, à urgência e ao totem de senhas — junto do WhatsApp, da central telefônica e do CRM.',
     itens: [
       { t: 'Guia emitida até de dentro da conversa', d: 'Cupom térmico ou envio pelo WhatsApp, com código, validade e o que o plano do paciente não cobre.', novo: true },
       { t: 'Parceiro valida pelo celular', d: 'O laboratório confere a guia e ela vale uma vez só — com antifraude e registro de tudo.', novo: true },
       { t: 'Acerto com parceiros e médicos', d: 'Quanto a clínica deve a cada parceiro e a cada médico, com folha para assinatura e Excel.', novo: true },
-      { t: 'Pedido médico lido pela IA', d: 'A foto do pedido vira guia, com os exames da tabela da clínica.', novo: true },
+      { t: 'Pedido médico lido pela IA', d: 'A foto do pedido vira guia, com os exames da tabela da clínica — e só sai depois de a atendente conferir o pedido original.', novo: true },
+      { t: 'Prontuário, triagem e urgência', d: 'Prontuário eletrônico com registro que não se altera, triagem e urgência com classificação de risco em 5 cores.', novo: true },
+      { t: 'Agenda, laudos, associados e totem', d: 'Agenda por médico e consultório, laudos com modelos, plano próprio com carnê e carteirinha, totem de senhas e painel de chamada.', novo: true },
     ],
   },
   {
@@ -166,7 +195,8 @@ export const RECURSOS_ABAS = [
       { t: 'Isolamento por empresa', d: 'Endereço, dados, números, URAs e filas próprios. Os dados de um cliente nunca são acessíveis a outro.' },
       { t: 'LGPD na prática', d: 'Mascaramento antes da IA, papel de TI sem acesso a conversas, registro de quem mudou o quê e logs sem dados sensíveis.' },
       { t: 'Proteção contra ataques', d: 'Bloqueio automático de tentativas de senha, firewall restrito e robôs de ataque bloqueados já na primeira tentativa.' },
-      { t: 'Backup diário criptografado', d: 'Na nuvem do Google, em São Paulo: o banco todo dia e o sistema completo toda semana, com cópias que não podem ser apagadas antes de 30 dias.', novo: true },
+      { t: 'Backup diário criptografado', d: 'Na nuvem do Google, em São Paulo: o banco e as mídias todo dia e o sistema completo toda semana, com cópias que não podem ser apagadas antes de 30 dias.', novo: true },
+      { t: 'Saúde do sistema monitorada todo dia', d: 'A Nerd Services acompanha diariamente as falhas de segurança das bibliotecas, as atualizações do servidor e os canais — e age antes de o cliente perceber.', novo: true },
       { t: 'Suporte Nerd Services incluso', d: '“Pedir suporte” dentro do sistema; o técnico só entra com a faixa “Suporte presente” visível a todos, e todo acesso fica registrado.' },
     ],
   },
@@ -174,12 +204,12 @@ export const RECURSOS_ABAS = [
 
 /* Novidades em destaque — cada cartão abre a aba certa do explorador (#rx-<id>). */
 export const DESTAQUES = [
-  { icon: 'megaphone', aba: 'whatsapp', titulo: 'Transmissões', texto: 'Envio em massa com prévia no celular, custo estimado, ritmo e destino de quem responder.' },
-  { icon: 'file-check', aba: 'ia', titulo: 'A IA lê documentos', texto: 'Comprovante, boleto e pedido médico viram campos — e o pedido vira guia.' },
-  { icon: 'languages', aba: 'atendimento', titulo: 'Tradução automática', texto: 'Atenda clientes em qualquer idioma, com prévia antes de enviar.' },
-  { icon: 'star', aba: 'atendimento', titulo: 'Pesquisa de satisfação', texto: 'Estrelas dentro do WhatsApp, nota por atendente e do robô, alerta de nota baixa.' },
-  { icon: 'book-open', aba: 'equipe', titulo: 'Wiki dentro do sistema', texto: 'O manual de cada tela, em 5 idiomas, sempre atualizado.' },
-  { icon: 'smartphone', aba: 'equipe', titulo: 'App para Android', texto: 'Inbox, Supervisão e o ramal no celular da equipe.' },
+  { icon: 'receipt', aba: 'cobranca', titulo: 'Cobrança para proteção veicular', texto: '2ª via com Pix pelo WhatsApp e régua de cobrança direto do Hinova SGA ou do Aeasy (South).' },
+  { icon: 'video', aba: 'crm', titulo: 'Vistoria por vídeo', texto: 'O vídeo do associado chega no cartão do CRM e a equipe inspeciona com zoom, quadro a quadro.' },
+  { icon: 'stethoscope', aba: 'saude', titulo: 'Saúde completa', texto: 'Prontuário, urgência com classificação de risco, laudos, agenda, associados e totem de senhas.' },
+  { icon: 'user-check', aba: 'gestao', titulo: 'Presença da equipe', texto: 'Quem está online e o espelho do dia de cada pessoa — feito para home office.' },
+  { icon: 'phone', aba: 'atendimento', titulo: '“Quer que a gente te ligue?”', texto: 'Quem espera no WhatsApp recebe a oferta e a central liga com um toque.' },
+  { icon: 'network', aba: 'telefonia', titulo: 'Empresas do grupo conectadas', texto: 'O robô passa o cliente pelo WhatsApp para a outra empresa do grupo, com o resumo.' },
 ];
 
 /* ---------- Novo SAC (Decreto nº 13.135/2026, em vigor desde 02/11/2026) ---------- */
@@ -210,4 +240,10 @@ export const SAUDE_ITENS = [
   { t: 'Médicos e agenda do dia', d: 'Médicos com especialidades, prazo de retorno e vagas; folha do dia para a recepção e “Meu dia” para o médico ver os atendimentos e o que tem a receber.' },
   { t: 'Caixa do dia e acerto dos médicos', d: 'O que entrou e saiu no balcão, fechamento do caixa e o pagamento de cada médico por período, com folha para assinar.' },
   { t: 'Painel das guias', d: 'Emitidas, usadas, em aberto, vencidas e canceladas por parceiro; guias não usadas há dias, para ligar ao paciente.' },
+  { t: 'Prontuário eletrônico', d: 'Anamnese, evolução, receita e atestado com frases prontas; rascunho, finalizar e adendo. O registro final não se altera e todo acesso fica registrado (LGPD).', novo: true },
+  { t: 'Urgência com classificação de risco e triagem', d: 'Fila por cor de risco, chamar, observação e sinais vitais fora da faixa em destaque; a enfermagem faz a triagem e o médico recebe o paciente pronto.', novo: true },
+  { t: 'Laudos', d: 'Modelos por exame, fila de laudos, digitador e o médico que finaliza e imprime.', novo: true },
+  { t: 'Agenda com consultórios', d: 'Grade de cada médico, consultórios, encaixe e lembrete de consulta e exame no WhatsApp com Confirmar, Remarcar e Cancelar — o agendamento muda sozinho.', novo: true },
+  { t: 'Associados e carteirinha', d: 'Plano próprio da clínica: contratos, dependentes, carnê de mensalidades, lembrete de mensalidade, selo “em dia/em atraso” no atendimento e carteirinha com foto.', novo: true },
+  { t: 'Totem de senhas e painel de chamada', d: 'O paciente tira a senha, o guichê chama e o médico chama “Fulano, consultório 3” na TV, com som. Recepção, triagem e médico veem tudo em tempo real.', novo: true },
 ];
