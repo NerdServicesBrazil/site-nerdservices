@@ -14,11 +14,12 @@ export const EMAIL = 'gustavo@nerdservices.com.br';
 export const INSTAGRAM_URL = 'https://instagram.com/nerdservicesbr';
 export const INSTAGRAM_USER = '@nerdservicesbr';
 export const SISTEMA_URL = 'https://omninerd.com.br';
-// FATIA 20261110_ANDROID: aplicativo de celular OmniNerd (Android publicado; iPhone em breve)
+// FATIA 20261110_ANDROID: aplicativo de celular OmniNerd. FATIA 20261205_LANCAMENTOS: também na App Store (03/12/2026).
 export const APP_ANDROID_URL = 'https://play.google.com/store/apps/details?id=io.omninerd.app';
+export const APP_IOS_URL = 'https://apps.apple.com/br/app/omninerd/id6841258115';
 export const APP_ITENS = [
   ['message-circle', 'Conversas do WhatsApp, Instagram, Telegram e chat do site num só lugar'],
-  ['phone', 'Faça e receba ligações do ramal da empresa pelo celular'],
+  ['phone', 'O ramal da empresa no celular — no iPhone, a ligação chega na tela de chamada mesmo com o app fechado'],
   ['bell', 'Aviso na hora de mensagem nova e de ligação recebida'],
   ['mic', 'Fotos, vídeos, documentos e notas de voz'],
 ];
@@ -133,9 +134,11 @@ export const FAQ = [
   ['Já uso outro sistema. Consigo trazer o histórico?', 'Sim. Trazemos contatos, atendimentos e conversas com mídias de plataformas como Digisac, MandeUmZap, Opa Suite, SGA e Poli, com análise antes de importar e sem duplicar. A migração é feita pela nossa equipe na implantação.'],
   ['O OmniNerd consulta o sistema da minha empresa?', 'Sim, com a Consulta externa: a URA busca boletos, títulos e cadastros no banco do seu sistema e responde no WhatsApp. O conector é instalado pela nossa equipe em um comando, com túnel seguro e sem abrir porta no seu servidor.'],
   ['E a LGPD?', 'Sua empresa é a controladora dos dados e a Nerd Services só os trata em nome dela (papel de operador na LGPD): dados isolados por empresa, login individual, registro de ações, backups cifrados, mascaramento antes da IA e um papel de TI que configura o sistema sem ver conversas.'],
-  ['O OmniNerd tem aplicativo para celular?', 'Sim. O app OmniNerd para Android já está na Google Play (o de iPhone chega em breve). Baixe o aplicativo, informe o endereço da sua empresa e entre com o seu login — a conta é criada pelo administrador da empresa no painel do OmniNerd.'],
+  ['O OmniNerd tem aplicativo para celular?', 'Sim. O app OmniNerd está nas duas lojas oficiais: Google Play (Android) e App Store (iPhone), grátis. Baixe o aplicativo, informe o endereço da sua empresa e entre com o seu login — a conta é criada pelo administrador da empresa no painel do OmniNerd.'],
   ['O OmniNerd deixa a minha empresa em conformidade com o Novo SAC?', 'O OmniNerd auxilia a adequação ao Decreto nº 13.135/2026: protocolo em toda conversa e ligação, conferência da URA ao publicar, relatório com as metas de tempo e avisos ao vivo. A conformidade também depende de como a empresa opera — equipe, horários de atendimento humano e prazos — e deve ser avaliada pelo seu jurídico. As exigências valem para fornecedores de setores regulados; para as demais empresas, são uma boa prática.'],
   ['O OmniNerd atende clínicas e planos de saúde?', 'Sim. O módulo Saúde emite guias de exame e consulta (até de dentro da conversa do WhatsApp), deixa o laboratório parceiro validar a guia pelo celular e faz o acerto com parceiros e médicos — e traz prontuário eletrônico, triagem e urgência com classificação de risco, laudos, agenda, associados com carteirinha e totem de senhas. É contratado à parte — os valores são sob consulta.'],
+  ['O OmniNerd emite nota fiscal de serviço?', 'Sim, com o módulo Notas fiscais: a nota sai direto na NFS-e Nacional, com o e-CNPJ A1 da sua empresa, já com o grupo IBS/CBS da Reforma Tributária. Dá para cancelar, repetir a do mês anterior, enviar ao cliente por WhatsApp ou e-mail e baixar o mês inteiro para o contador. É preciso que o seu município seja conveniado à NFS-e Nacional. Valores sob consulta.'],
+  ['Dá para assinar contratos pelo OmniNerd?', 'Sim. Crie modelos com variáveis ou importe o PDF da sua empresa, marque onde cada pessoa assina (várias assinaturas no mesmo documento) e envie para assinar. Qualquer pessoa confere depois se o documento é válido.'],
   ['Funciona com o sistema da minha associação de proteção veicular?', 'Sim. Há integrações prontas com Hinova SGA e Aeasy (South): o associado tira a 2ª via com Pix pelo WhatsApp, a régua de cobrança avisa antes e depois do vencimento e os devedores vão sozinhos para a equipe de cobrança. Para outros sistemas, a Consulta externa liga a URA ao seu banco de dados.'],
   ['Consigo atender clientes que falam outro idioma?', 'Sim, com o módulo OmniNerd AI: a conversa é traduzida automaticamente na Inbox, o atendente responde no próprio idioma com prévia antes de enviar, e a URA identifica o idioma do cliente para levá-lo à equipe certa.'],
   ['A IA responde qualquer coisa sozinha?', 'A IA responde com base no conteúdo que a sua empresa cadastra e encaminha para um atendente humano quando não tem certeza ou quando o cliente pede. Você decide onde ela atua.'],

@@ -11,7 +11,7 @@ import Nav from './components/Nav.jsx';
 import Hero from './components/Hero.jsx';
 import Footer from './components/Footer.jsx';
 import { Telefonia, AppCelular, Segmentos } from './sections/Recursos.jsx'; // FATIA 20261110_ANDROID: AppCelular · FATIA 20261119_RECURSOS: sai o Fluxo
-import { AcessoRapido, Explorador, Destaques, NovoSac, Saude, Sobre } from './sections/Explorador.jsx'; // FATIA 20261119_RECURSOS
+import { AcessoRapido, Explorador, Destaques, NovoSac, Saude, Sobre, InstagramIA, AvisoApp } from './sections/Explorador.jsx'; // FATIA 20261119_RECURSOS · 20261205_LANCAMENTOS: InstagramIA, AvisoApp
 import { OmniAI, Integracoes } from './sections/OmniAI.jsx';
 import { Plataforma, Planos, Prova, Faq, Cta } from './sections/Comercial.jsx';
 import { AGENDA_ORIGEM, AGENDA_FORM } from './data/site.js';
@@ -26,6 +26,7 @@ export default function App() {
         <AcessoRapido />
         <Explorador />
         <Destaques />
+        <InstagramIA />
         <NovoSac />
         <Saude />
         <OmniAI />
@@ -41,6 +42,7 @@ export default function App() {
         <Cta />
       </main>
       <Footer />
+      <AvisoApp />
     </>
   );
 }

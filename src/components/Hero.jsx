@@ -33,6 +33,8 @@ export default function Hero() {
       <Cenario />
       <div className="cine-copy max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="cine-text">
+          {/* FATIA 20261205_LANCAMENTOS: lançamento do app em destaque */}
+          <a href="#app" className="cine-pill"><span className="badge-new">NOVO</span> App OmniNerd no iPhone e no Android <Icon name="arrow-right" className="w-3.5 h-3.5" /></a>
           <span className="eyebrow">Nerd Services · Telecom · Atendimento · IA</span>
           <h1 id="titulo-hero" className="cine-h1">Tecnologia que conecta você <span className="hl">ao futuro.</span></h1>
           <p className="lead text-lg max-w-xl">

@@ -10,8 +10,8 @@
 import { useEffect, useState } from 'react';
 import Icon from '../components/Icon.jsx';
 import { SectionHead, Check } from '../components/ui.jsx';
-import { ACESSO, AGENDAR, SOBRE_PILARES, SUPORTE_ITENS, FUNDACAO, WHATS_URL, WHATS_NUM, SISTEMA_URL } from '../data/site.js';
-import { RECURSOS_ABAS, DESTAQUES, SAC_PILARES, SAUDE_PASSOS, SAUDE_ITENS } from '../data/recursos.js';
+import { ACESSO, AGENDAR, SOBRE_PILARES, SUPORTE_ITENS, FUNDACAO, WHATS_URL, WHATS_NUM, SISTEMA_URL, APP_ANDROID_URL, APP_IOS_URL } from '../data/site.js';
+import { RECURSOS_ABAS, DESTAQUES, SAC_PILARES, SAUDE_PASSOS, SAUDE_ITENS, INSTA_PONTOS } from '../data/recursos.js';
 
 /* ---------------------------------------------------------------- Acesso rápido */
 export function AcessoRapido() {
@@ -204,6 +204,17 @@ function Visual({ tipo }) {
         <p className="vx-note">Exemplo ilustrativo.</p>
       </>
     ),
+    nfse: (
+      <>
+        <Topo k="NOTAS FISCAIS · DEZEMBRO" v="NFS-e Nacional" />
+        {[['Nº 24 · Cliente Exemplo Ltda', '✓ autorizada'], ['Nº 23 · Clínica Exemplo', '✓ enviada no WhatsApp'], ['Nº 22 · Associação Exemplo', '✓ autorizada']].map(([k, v]) => (
+          <div key={k} className="vx-row"><span>{k}</span><span className="text-brand-l">{v}</span></div>
+        ))}
+        <div className="vx-row"><span className="text-tx3">Quem falta faturar</span><span>3 clientes · Repetir</span></div>
+        <div className="vx-cta">Baixar o mês para o contador</div>
+        <p className="vx-note">Exemplo ilustrativo.</p>
+      </>
+    ),
     sac: <TelaSac />,
     guia: <CupomGuia />,
     app: (
@@ -315,7 +326,7 @@ export function Destaques() {
         <ul className="dest-row reveal">
           {DESTAQUES.map((d) => (
             <li key={d.titulo}>
-              <a href={`#rx-${d.aba}`} className="card tilt p-6 flex gap-4 h-full hover:border-brand/60">
+              <a href={d.href || `#rx-${d.aba}`} className="card tilt p-6 flex gap-4 h-full hover:border-brand/60">
                 <span className="icon-box"><Icon name={d.icon} className="w-5 h-5" strokeWidth={1.8} /></span>
                 <span>
                   <b className="flex items-center gap-2 text-lg font-semibold">{d.titulo} <span className="badge-new">NOVO</span></b>
@@ -462,5 +473,94 @@ export function Sobre() {
         </div>
       </div>
     </section>
+  );
+}
+
+/* ---------------------------------------------------------------- Instagram com IA (FATIA 20261205_LANCAMENTOS) */
+export function InstagramIA() {
+  const comentarios = [
+    ['ana.paula', 'Atendimento maravilhoso, amei! 😍', 'Ficamos muito felizes com seu carinho, Ana! Volte sempre 💚'],
+    ['ricardo.m', 'Melhor clínica da cidade 👏', 'Que alegria ler isso, Ricardo! Obrigado pela confiança 🙌'],
+    ['julia_s', 'Equipe nota 10!', 'Nossa equipe vai adorar saber disso, Júlia! 💛'],
+  ];
+  return (
+    <section id="instagram" className="py-24 scroll-mt-16 relative overflow-hidden" aria-labelledby="titulo-insta">
+      <div className="absolute -top-40 -right-40 w-[520px] h-[520px] max-w-full rounded-full bg-brand/10 blur-[120px] pointer-events-none" aria-hidden="true" />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] items-center">
+        <div className="reveal">
+          <span className="eyebrow">Instagram · OmniNerd AI</span>
+          <h2 id="titulo-insta" className="h-sec mt-4 mb-4">Seu Instagram respondido por IA de verdade — <span className="hl">não por resposta salva.</span></h2>
+          <p className="lead mb-8">
+            Os outros sistemas respondem todo comentário com a mesma frase pronta. No OmniNerd, a inteligência artificial entende
+            o que a pessoa escreveu — e quem comenta sente que foi gente que respondeu.
+          </p>
+          <ul className="grid gap-5 sm:grid-cols-3 mb-8">
+            {INSTA_PONTOS.map((p) => (
+              <li key={p.titulo}>
+                <span className="icon-box w-10 h-10"><Icon name={p.icon} className="w-5 h-5" strokeWidth={1.8} /></span>
+                <b className="block mt-3 font-semibold">{p.titulo}</b>
+                <span className="block text-tx2 text-[14.5px] leading-relaxed mt-1">{p.texto}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="insta-midia">
+            <Icon name="instagram" className="w-5 h-5 text-brand-l shrink-0 mt-0.5" />
+            <p><b className="text-tx">Você cuida do Instagram da empresa?</b> Agora o OmniNerd ajuda você a cuidar dos seus seguidores e clientes:
+              comentários e Direct numa tela só, com um acesso só do Instagram — sem mexer no resto do sistema.</p>
+          </div>
+          <a href={AGENDAR} className="btn btn-p mt-8">Quero ver no meu Instagram</a>
+        </div>
+        <div className="reveal" style={{ '--d': '120ms' }} aria-hidden="true">
+          <div className="vx insta-post">
+            <Topo k="COMENTÁRIOS · POST DE HOJE" v="✦ OmniNerd AI" />
+            {comentarios.map(([u, c, r]) => (
+              <div key={u} className="insta-c">
+                <p><b>@{u}</b> {c}</p>
+                <p className="insta-r"><b>@suaempresa</b> {r}</p>
+              </div>
+            ))}
+            <p className="vx-note">Cada elogio ganha uma resposta diferente, escrita na hora. Exemplo ilustrativo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- Aviso do app no celular (FATIA 20261205_LANCAMENTOS)
+ * Só no celular (tela < 1024 px, toque, navegador de celular). iPhone/iPad → App Store; Android → Google Play; outro → as duas.
+ * Não existe no HTML pré-renderizado (nasce no navegador): sem efeito no SEO nem no layout (fixo, não empurra a página).
+ * “✕” guarda a escolha por 30 dias (localStorage, com try/catch). */
+const AVISO_CHAVE = 'ns-app-aviso';
+export function AvisoApp() {
+  const [loja, setLoja] = useState(null);
+  useEffect(() => {
+    const ua = navigator.userAgent || '';
+    const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+    const android = /Android/i.test(ua);
+    const celular = ios || android || /Mobile/i.test(ua);
+    if (!celular || !matchMedia('(max-width: 1023px)').matches) return;
+    try {
+      const ate = Number(localStorage.getItem(AVISO_CHAVE) || 0);
+      if (ate > Date.now()) return;
+    } catch { /* navegador sem armazenamento: mostra mesmo assim */ }
+    const t = setTimeout(() => setLoja(ios ? 'ios' : android ? 'android' : 'ambas'), 1500);
+    return () => clearTimeout(t);
+  }, []);
+  if (!loja) return null;
+  const fechar = () => {
+    try { localStorage.setItem(AVISO_CHAVE, String(Date.now() + 30 * 864e5)); } catch { /* sem armazenamento */ }
+    setLoja(null);
+  };
+  return (
+    <aside className="app-aviso" role="region" aria-label="Aplicativo OmniNerd">
+      <span className="app-aviso-ic"><Icon name="smartphone" className="w-5 h-5" /></span>
+      <span className="app-aviso-txt"><small>Já é cliente?</small><b>Baixe o app OmniNerd</b><small className="app-aviso-sub">WhatsApp, Inbox e o ramal no celular.</small></span>
+      <span className="app-aviso-lojas">
+        {loja !== 'android' && <a href={APP_IOS_URL} target="_blank" rel="noopener noreferrer" className="app-aviso-btn">App Store</a>}
+        {loja !== 'ios' && <a href={APP_ANDROID_URL} target="_blank" rel="noopener noreferrer" className="app-aviso-btn">Google Play</a>}
+      </span>
+      <button type="button" className="app-aviso-x" onClick={fechar} aria-label="Fechar aviso do aplicativo"><Icon name="x" className="w-4 h-4" /></button>
+    </aside>
   );
 }

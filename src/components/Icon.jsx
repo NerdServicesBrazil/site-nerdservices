@@ -64,6 +64,8 @@ const ICONS = {
   // FATIA 20261202_NOVIDADES
   'video': ' <path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /><rect x="2" y="6" width="14" height="12" rx="2" />',
   'user-check': ' <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><polyline points="16 11 18 13 22 9" />',
+  // FATIA 20261205_LANCAMENTOS
+  'pen-line': ' <path d="M12 20h9" /><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z" />',
 };
 
 export default function Icon({ name, className = 'w-6 h-6', strokeWidth = 2 }) {

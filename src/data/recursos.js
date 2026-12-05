@@ -1,7 +1,10 @@
 /*
  * FATIA 20261119_RECURSOS — conteúdo do explorador de recursos, do Novo SAC e da Saúde.
  * Fonte única: recursos-omninerd.md (catálogo de 19/11/2026; FATIA 20261202_NOVIDADES: catálogo de 02/12/2026), em linguagem de cliente.
- *  - fora do site (02/12): itens “falta aplicar”, “em publicação”, “não vender como pronto” (Reclame Aqui, app iPhone, assinatura de documentos).
+ *  - fora do site (02/12): itens “falta aplicar”, “em publicação”, “não vender como pronto” (Reclame Aqui).
+ *  - FATIA 20261205_LANCAMENTOS: app iPhone (App Store 03/12), Notas fiscais (NFS-e Nacional), assinatura de contratos,
+ *    Instagram com IA e templates dentro do OmniNerd. Assinatura: só modelos, importar PDF, várias assinaturas, enviar e validar
+ *    (gov.br e selo da empresa ainda não — decisão do Gustavo, 05/12/2026).
  * Regras (Gustavo, 19/11/2026):
  *  - nada da seção "Planejado" do catálogo aparece como pronto;
  *  - a conexão do WhatsApp por QR Code NÃO aparece em lugar nenhum do site;
@@ -17,7 +20,7 @@ export const RECURSOS_ABAS = [
     resumo: 'WhatsApp oficial, Instagram, chat do site e Telegram na mesma tela, em tempo real, com o canal de cada conversa em destaque e um número de atendimento próprio.',
     itens: [
       { t: 'Meus, Fila e Todos', d: 'Abas com contadores e não lidas. “Pegar pra mim”, atribuir a um atendente ou transferir para a fila inteira — quem pegar primeiro atende. O robô sai da conversa assim que uma pessoa entra.' },
-      { t: 'Nunca perca a janela de 24 h do WhatsApp', d: 'Anel colorido em volta de cada conversa (verde, âmbar, vermelho), botão “Janela acabando” com as mais urgentes primeiro e aviso 2 horas antes — mesmo com a Inbox fechada. Quando a janela fecha, “Reengajar” abre o template de retorno já preenchido.', novo: true },
+      { t: 'Nunca perca a janela de 24 h do WhatsApp', d: 'Anel colorido em volta de cada conversa (verde, âmbar, vermelho), botão “Janela acabando” com as mais urgentes primeiro e aviso 2 horas antes — mesmo com a Inbox fechada. Quando a janela fecha, “Reengajar” abre o template de retorno já preenchido.' },
       { t: 'Distribuição automática nas filas', d: 'Rodízio ou “menos ocupado”, só para quem está online e com limite de conversas por pessoa. Liga por fila.', novo: true },
       { t: 'Transferir com motivo e resumo da IA', d: 'Quem recebe a conversa já chega sabendo o porquê e o que foi tratado, com o aviso “Novo atendimento para você”.', novo: true },
       { t: 'Agendar mensagem', d: 'A atendente escreve, escolhe dia e hora (até 30 dias) e a mensagem sai sozinha com o nome dela — só se a conversa ainda estiver com ela e a janela de 24 h aberta.', novo: true },
@@ -42,6 +45,7 @@ export const RECURSOS_ABAS = [
       { t: 'Vários números oficiais na mesma empresa', d: 'Cobrança, Comercial, SAC… cada um com o seu número. Escolha por qual sair no “Iniciar conversa”, nas Transmissões, nos templates e nos avisos do CRM.', novo: true },
       { t: 'Transmissões (envio em massa)', d: 'Uma página só: mensagem, público (etiquetas ou planilha), prévia num celular com exemplos reais, custo estimado da Meta e o checklist “Tudo pronto?”. Ritmo rápido ou devagar, agendamento e envios recorrentes.', novo: true },
       { t: '“Quando o cliente responder”', d: 'A resposta de uma Transmissão pode seguir o fluxo normal, cair direto numa fila (com distribuição automática) ou começar num fluxo — e abrir uma solicitação no CRM.', novo: true },
+      { t: 'Templates criados dentro do OmniNerd', d: 'Escreva o modelo, veja a prévia como o cliente vai receber e mande para a aprovação da Meta sem abrir o Gerenciador de Negócios.', novo: true },
       { t: 'Templates que se preenchem sozinhos', d: 'Nome do cliente, protocolo, data, saudação do horário e campos da ficha entram sozinhos; botão de calendário para datas, “Preencher com IA” lendo a conversa e textos sugeridos prontos (boleto, lembrete de consulta) para mandar à aprovação da Meta com um clique.', novo: true },
       { t: 'Lembrete agendado fora da janela', d: 'Agende um template aprovado para um cliente específico, mesmo com a janela de 24 h fechada — o lembrete sai sozinho no dia e hora escolhidos.', novo: true },
       { t: 'Conexão sem token', d: 'A empresa adiciona a Nerd Services como parceira no Gerenciador de Negócios da Meta e o número conecta sem gerar nem colar token.', novo: true },
@@ -50,7 +54,8 @@ export const RECURSOS_ABAS = [
       { t: 'Ligações de voz pelo WhatsApp', d: 'O cliente liga pelo WhatsApp e cai na fila, na URA ou no ramal, com gravação e relatório. A empresa também liga, com a permissão do cliente registrada.' },
       { t: 'Só a voz do WhatsApp, se preferir', d: 'Já atende as mensagens em outro sistema? Traga só as ligações do mesmo número para a central do OmniNerd, sem conflito com o outro fornecedor.' },
       { t: 'Instagram: Direct e comentários', d: 'Pela API oficial: Direct e comentários dos posts na mesma Inbox, cada um com a sua URA, mídia nos dois sentidos e transcrição de áudio.' },
-      { t: 'Elogio respondido como gente', d: 'No comentário de elogio, a OmniNerd AI responde em público com uma frase diferente a cada vez, no tom da sua marca — nada de “Valeu pelo feedback” repetido em centenas de fotos.', novo: true },
+      { t: 'Elogio respondido por IA, não por resposta salva', d: 'No comentário de elogio, a OmniNerd AI responde em público com uma frase diferente a cada vez, no tom da sua marca — nada de “Valeu pelo feedback” repetido em centenas de fotos.', novo: true },
+      { t: 'Acesso só ao Instagram para quem cuida das redes', d: 'O perfil “mídia” gerencia Direct e comentários (e os fluxos deles) sem acesso ao resto da configuração do sistema.', novo: true },
       { t: 'Chat do site e Telegram', d: 'Widget de uma linha para o seu site (balão, sempre aberto ou embutido na página) e o bot do Telegram da sua empresa como canal, com a mesma URA e a mesma IA.' },
     ],
   },
@@ -149,14 +154,29 @@ export const RECURSOS_ABAS = [
     ],
   },
   {
+    id: 'notas', icon: 'file-text', aba: 'Notas fiscais e contratos', visual: 'nfse',
+    titulo: 'Nota fiscal e contrato assinado no mesmo sistema do atendimento.',
+    resumo: 'Emita, envie e organize as notas fiscais de serviço e colete assinaturas de contratos sem pagar ferramenta à parte.',
+    itens: [
+      { t: 'NFS-e Nacional, sem intermediário', d: 'A nota de serviço sai direto na NFS-e Nacional, com o e-CNPJ A1 da sua empresa e já com o grupo IBS/CBS da Reforma Tributária. Configura uma vez (serviços com os códigos oficiais e alíquota da Prefeitura); depois é cliente, serviço e valor.', novo: true },
+      { t: 'Nunca emite em dobro', d: 'Se a conexão cair, o sistema confere na Receita antes de reenviar. Nota rejeitada mostra o motivo oficial em português, para corrigir e reenviar com o mesmo número.', novo: true },
+      { t: 'PDF, XML, cancelar e repetir', d: 'PDF oficial com QR Code de consulta e XML com nome de arquivo legível; cancelamento com motivo, confirmado pela Receita; “Repetir” a nota do mês passado em um clique.', novo: true },
+      { t: 'Enviar ao cliente em um clique', d: 'Pelo WhatsApp oficial (com o PDF anexado) ou por e-mail (PDF + XML), com histórico de envios — ou “gerar e enviar” na hora de emitir.', novo: true },
+      { t: 'O financeiro emite sem mexer na configuração', d: 'Permissão “Emitir notas fiscais” por pessoa, atalho no menu e a lista dos clientes que já receberam nota.', novo: true },
+      { t: 'Relatórios e o mês para o contador', d: 'Faturado no mês comparado ao anterior e ao mesmo mês do ano passado, “Quem falta faturar” e um arquivo só com planilha, CSV, XMLs e PDFs do mês para o contador.', novo: true },
+      { t: 'Contratos assinados pelo link', d: 'Crie modelos com variáveis ou importe o PDF da sua empresa, marque onde cada pessoa assina — várias assinaturas no mesmo documento — e envie para assinar.', novo: true },
+      { t: 'Validar documento', d: 'Qualquer pessoa confere se o documento assinado é válido.', novo: true },
+    ],
+  },
+  {
     id: 'novo-sac', icon: 'shield-check', aba: 'Novo SAC', visual: 'sac', link: ['#novo-sac', 'Ver a seção do Novo SAC'],
     titulo: 'Ferramentas para a adequação ao Novo SAC.',
     resumo: 'Protocolo, conferência da URA, relatório com as metas de tempo e avisos ao vivo — para a sua empresa acompanhar e demonstrar o cuidado com o Decreto nº 13.135/2026.',
     itens: [
-      { t: 'Protocolo em todo atendimento', d: 'Toda conversa e toda ligação recebem número de protocolo, com sequência própria da empresa.', novo: true },
-      { t: 'URA conferida ao publicar', d: 'Até 5 níveis, opção de falar com atendente e de cancelamento — o sistema confere antes de salvar.', novo: true },
-      { t: 'Relatório do Novo SAC', d: 'Atendidas em até 20 s, espera acima de 300 s, retorno de ligações que caíram e protocolos abertos há mais de 7 dias.', novo: true },
-      { t: 'Avisos ao vivo', d: 'Supervisão, sino e Painel de TV avisam quando uma fila sai da meta.', novo: true },
+      { t: 'Protocolo em todo atendimento', d: 'Toda conversa e toda ligação recebem número de protocolo, com sequência própria da empresa.' },
+      { t: 'URA conferida ao publicar', d: 'Até 5 níveis, opção de falar com atendente e de cancelamento — o sistema confere antes de salvar.' },
+      { t: 'Relatório do Novo SAC', d: 'Atendidas em até 20 s, espera acima de 300 s, retorno de ligações que caíram e protocolos abertos há mais de 7 dias.' },
+      { t: 'Avisos ao vivo', d: 'Supervisão, sino e Painel de TV avisam quando uma fila sai da meta.' },
     ],
   },
   {
@@ -177,8 +197,8 @@ export const RECURSOS_ABAS = [
     titulo: 'A equipe aprende sozinha e atende de onde estiver.',
     resumo: 'App para Android, ajuda dentro de cada tela, manual sempre atualizado e permissões sob medida.',
     itens: [
-      { t: 'App OmniNerd para Android', d: 'Inbox, Supervisão e o ramal no celular, com o uso liberado pelo administrador por pessoa. Versão para iPhone em breve.' },
-      { t: 'Wiki dentro do sistema', d: 'O manual de todas as telas, com busca e passo a passo, filtrado pelo papel de cada pessoa e atualizado junto com o sistema — em 5 idiomas.', novo: true },
+      { t: 'App OmniNerd para iPhone e Android', d: 'Nas lojas oficiais (App Store e Google Play), grátis: Inbox, Supervisão, CRM, contatos e o ramal da empresa no celular. No iPhone, a ligação chega na tela de chamada nativa mesmo com o app fechado. O uso é liberado pelo administrador por pessoa.', novo: true },
+      { t: 'Wiki dentro do sistema', d: 'O manual de todas as telas, com busca e passo a passo, filtrado pelo papel de cada pessoa e atualizado junto com o sistema — em 5 idiomas.' },
       { t: 'Modo Ajuda e “Pergunte ao OmniNerd AI”', d: 'Botão “?” em todas as telas: passe o mouse para ver o que cada botão faz, sem executar nada. Ou pergunte com as próprias palavras e receba a resposta do manual.' },
       { t: 'Permissões por papel, com exceção por pessoa', d: 'O administrador decide numa grade o que supervisor e atendente podem fazer. O papel TI configura o sistema sem ver conversas.' },
       { t: 'Novidades com destaque na tela', d: 'Depois de cada atualização, o sistema mostra o que mudou e acende o botão novo na primeira vez.', novo: true },
@@ -204,13 +224,22 @@ export const RECURSOS_ABAS = [
 
 /* Novidades em destaque — cada cartão abre a aba certa do explorador (#rx-<id>). */
 export const DESTAQUES = [
+  { icon: 'smartphone', href: '#app', titulo: 'App no iPhone e no Android', texto: 'O OmniNerd nas lojas oficiais: conversas, supervisão e o ramal da empresa no bolso da equipe.' },
+  { icon: 'file-text', aba: 'notas', titulo: 'Notas fiscais (NFS-e)', texto: 'Emita, envie por WhatsApp e mande o mês para o contador — sem emissor à parte.' },
+  { icon: 'pen-line', aba: 'notas', titulo: 'Assinatura de contratos', texto: 'Modelos ou o seu PDF, várias assinaturas no mesmo documento, assinado pelo link.' },
+  { icon: 'instagram', href: '#instagram', titulo: 'Instagram com IA', texto: 'Comentário respondido por IA de verdade, com uma frase diferente a cada vez.' },
+  { icon: 'message-circle', aba: 'whatsapp', titulo: 'Templates no OmniNerd', texto: 'Crie, veja a prévia e mande para a aprovação da Meta sem abrir o Gerenciador.' },
   { icon: 'receipt', aba: 'cobranca', titulo: 'Cobrança para proteção veicular', texto: '2ª via com Pix pelo WhatsApp e régua de cobrança direto do Hinova SGA ou do Aeasy (South).' },
-  { icon: 'video', aba: 'crm', titulo: 'Vistoria por vídeo', texto: 'O vídeo do associado chega no cartão do CRM e a equipe inspeciona com zoom, quadro a quadro.' },
-  { icon: 'stethoscope', aba: 'saude', titulo: 'Saúde completa', texto: 'Prontuário, urgência com classificação de risco, laudos, agenda, associados e totem de senhas.' },
-  { icon: 'user-check', aba: 'gestao', titulo: 'Presença da equipe', texto: 'Quem está online e o espelho do dia de cada pessoa — feito para home office.' },
-  { icon: 'phone', aba: 'atendimento', titulo: '“Quer que a gente te ligue?”', texto: 'Quem espera no WhatsApp recebe a oferta e a central liga com um toque.' },
-  { icon: 'network', aba: 'telefonia', titulo: 'Empresas do grupo conectadas', texto: 'O robô passa o cliente pelo WhatsApp para a outra empresa do grupo, com o resumo.' },
 ];
+
+/* FATIA 20261205_LANCAMENTOS — Instagram com IA (seção #instagram). Só o que o catálogo garante:
+ * a IA responde ELOGIOS em público; reclamação/dúvida vão para a equipe; Direct pela URA + base de conhecimento. */
+export const INSTA_PONTOS = [
+  { icon: 'heart', titulo: 'Elogio respondido por IA', texto: 'A IA entende o comentário e, no elogio, responde em público com uma frase diferente a cada vez, no tom da sua marca.' },
+  { icon: 'users', titulo: 'Reclamação e dúvida com a equipe', texto: 'O que não é elogio vai para a sua equipe na mesma caixa de entrada do WhatsApp — com a miniatura do post.' },
+  { icon: 'bot', titulo: 'Direct atendido 24 horas', texto: 'A URA e a base de conhecimento da sua empresa respondem o Direct a qualquer hora, e passam para uma pessoa quando precisa.' },
+];
+
 
 /* ---------- Novo SAC (Decreto nº 13.135/2026, em vigor desde 02/11/2026) ---------- */
 export const SAC_PILARES = [
